@@ -33,7 +33,7 @@ char selectMenu() {
   printf(" [I] Tampilkan Data (Id)\n");
   printf(" [K] Keluar\n");
   printf("========================================\n");
-  printf(" Pilih menu : ");
+  printf("Pilih menu : ");
 
   scanf(" %c", &selected);
 
@@ -69,14 +69,14 @@ void displayItemById(const Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
-    printf(" Masukkan ID yang valid : ");
+    printf("Masukkan ID yang valid : ");
     scanf("%d", &targetId);
   }
 
   int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
-    printf(" ID item %d tidak ditemukan", targetId);
+    printf("ID item %d tidak ditemukan\n", targetId);
     return;
   }
 
@@ -95,21 +95,21 @@ void displayItemById(const Inventory *inventory) {
 
 int createItemMenu(Inventory *inventory) {
   if (inventory->amount >= MAX_ITEM) {
-    printf(" Kapasitas inventory full :(\n");
+    printf("Kapasitas inventory full :(\n");
     return 0;
   }
 
   Item item;
   int idGenerated = generateId();
   if (!idGenerated) {
-    printf(" Gagal Menambahkan ID item baru :(\n");
+    printf("Gagal Menambahkan ID item baru :(\n");
     return 0;
   }
   item.id = idGenerated;
 
   printf("\n");
   printf("========================================\n");
-  printf("           KATEGORI BARANG              \n");
+  printf("           KATEGORI BARANG (Baru)       \n");
   printf("========================================\n");
   printf(" [0] SEMEN\n");
   printf(" [1] CAT\n");
@@ -120,23 +120,23 @@ int createItemMenu(Inventory *inventory) {
 
   int category = -1;
   while (category < 0) {
-    printf(" Masukkan kategori : ");
+    printf("Masukkan kategori : ");
     scanf("%d", &category);
   }
 
   item.category = category;
 
-  printf(" Masukkan nama : ");
+  printf("Masukkan nama : ");
   scanf(" %255[^\n]", item.name);
 
-  printf(" Masukkan deskripsi : ");
+  printf("Masukkan deskripsi : ");
   scanf(" %511[^\n]", item.description);
 
-  printf(" Masukkan harga : ");
+  printf("Masukkan harga : ");
   scanf("%lf", &item.price);
 
   createItem(inventory, item);
-  printf(" Barang berhasil ditambahkan\n");
+  printf("BARANG BERHASIL DITAMBAHKAN\n");
   return 1;
 }
 
@@ -151,7 +151,7 @@ int updateItemMenu(Inventory *inventory) {
   int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
-    printf("ID item %d tidak ditemukan", targetId);
+    printf("ID ITEM %d TIDAK DITEMUKAN\n", targetId);
     return 0;
   }
 
@@ -170,22 +170,22 @@ int updateItemMenu(Inventory *inventory) {
 
   int category = -1;
   while (category < 0) {
-    printf("Update kategori: ");
+    printf("Update kategori : ");
     scanf("%d", &category);
   }
   item.category = category;
 
-  printf("Update nama: ");
+  printf("Update nama : ");
   scanf(" %255[^\n]", item.name);
 
-  printf("Update deskripsi: ");
+  printf("Update deskripsi : ");
   scanf(" %511[^\n]", item.description);
 
-  printf("Update harga: ");
+  printf("Update harga : ");
   scanf("%lf", &item.price);
 
   updateItem(inventory, item, indexTarget);
-  printf("Barang berhasil di Update\n");
+  printf("BARANG (ID %d) BERHASIL DI UPDATE\n", targetId);
   return 1;
 };
 
@@ -200,11 +200,12 @@ int deleteItemMenu(Inventory *inventory) {
   int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
-    printf("ID item %d tidak ditemukan", targetId);
+    printf("ID ITEM %d TIDAK DITEMUKAN\n", targetId);
     return 0;
   }
 
   deleteItem(inventory, indexTarget);
+  printf("BARANG (ID %d) BERHASIL DIHAPUS\n", targetId);
 
   return 1;
 }
