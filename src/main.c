@@ -44,8 +44,12 @@ int main(void) {
       break;
 
     default:
-      return 0;
+      printf("Pilihan tidak valid!\n");
+      continue;
     }
+
+    if (choice != 'K')
+      choice = pauseMenu();
 
   } while (choice != 'K');
 

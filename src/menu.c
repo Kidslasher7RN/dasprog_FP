@@ -3,6 +3,22 @@
 
 #include "../include/inventory.h"
 
+char pauseMenu(void) {
+  char selected;
+
+  do {
+    printf("[Q] Kembali ke Menu Utama\n");
+    printf("[K] Keluar dari Aplikasi\n");
+    printf("Pilih : ");
+
+    if (scanf(" %c", &selected) != 1)
+      return 'K';
+
+  } while (selected != 'Q' && selected != 'K');
+
+  return selected;
+}
+
 char selectMenu() {
   char selected;
 
@@ -17,7 +33,7 @@ char selectMenu() {
   printf(" [I] Tampilkan Data (Id)\n");
   printf(" [K] Keluar\n");
   printf("========================================\n");
-  printf(" Pilih menu: ");
+  printf(" Pilih menu : ");
 
   scanf(" %c", &selected);
 
@@ -53,14 +69,14 @@ void displayItemById(const Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
-    printf("Masukkan ID yang valid :");
+    printf(" Masukkan ID yang valid : ");
     scanf("%d", &targetId);
   }
 
   int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
-    printf("ID item %d tidak ditemukan", targetId);
+    printf(" ID item %d tidak ditemukan", targetId);
     return;
   }
 
@@ -79,14 +95,14 @@ void displayItemById(const Inventory *inventory) {
 
 int createItemMenu(Inventory *inventory) {
   if (inventory->amount >= MAX_ITEM) {
-    printf("Kapasitas inventory full :(\n");
+    printf(" Kapasitas inventory full :(\n");
     return 0;
   }
 
   Item item;
   int idGenerated = generateId();
   if (!idGenerated) {
-    printf("Gagal Menambahkan ID item baru :(\n");
+    printf(" Gagal Menambahkan ID item baru :(\n");
     return 0;
   }
   item.id = idGenerated;
@@ -104,23 +120,23 @@ int createItemMenu(Inventory *inventory) {
 
   int category = -1;
   while (category < 0) {
-    printf("Masukkan kategori: ");
+    printf(" Masukkan kategori : ");
     scanf("%d", &category);
   }
 
   item.category = category;
 
-  printf("Masukkan nama: ");
+  printf(" Masukkan nama : ");
   scanf(" %255[^\n]", item.name);
 
-  printf("Masukkan deskripsi: ");
+  printf(" Masukkan deskripsi : ");
   scanf(" %511[^\n]", item.description);
 
-  printf("Masukkan harga: ");
+  printf(" Masukkan harga : ");
   scanf("%lf", &item.price);
 
   createItem(inventory, item);
-  printf("Barang berhasil ditambahkan\n");
+  printf(" Barang berhasil ditambahkan\n");
   return 1;
 }
 
