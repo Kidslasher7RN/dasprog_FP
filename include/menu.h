@@ -5,9 +5,9 @@
 
 int selectMenu();
 
-void createItemMenu(Inventory *inventory);
-void updateItemMenu(Inventory *inventory);
-void deleteItemMenu(Inventory *inventory);
+int createItemMenu(Inventory *inventory);
+int updateItemMenu(Inventory *inventory);
+int deleteItemMenu(Inventory *inventory);
 void displayItemById(const Inventory *inventory);
 void displayAllItem(const Inventory *inventory);
 

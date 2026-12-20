@@ -1,7 +1,7 @@
 #include "../include/menu.h"
 #include <stdio.h>
 
-#include "inventory.h"
+#include "../include/inventory.h"
 
 int selectMenu() {
   int selected;
@@ -23,13 +23,10 @@ void displayAllItem(Inventory *inventory) {
     printf("                  Belum ada barang!\n");
   }
 
-  const char *category[] = {"SEMEN", "CAT", "KERAMIK", "SANITASI",
-                            "ELEKTRONIK"};
-
   for (int i = 0; i < inventory->amount; i++) {
     Item item = inventory->items[i];
 
-    printf(" %-6d %-14s %-28s Rp %.2f\n", item.id, category[item.category],
+    printf(" %-6d %-14s %-28s Rp %.2f\n", item.id, categories[item.category],
            item.name, item.price);
   }
 
@@ -60,23 +57,23 @@ void displayItemById(const Inventory *inventory) {
   printf("========================================\n");
   printf("ID          : %d\n", item.id);
   printf("Nama        : %s\n", item.name);
-  printf("Kategori    : %s\n", category[item.category]);
+  printf("Kategori    : %s\n", categories[item.category]);
   printf("Deskripsi   : %s\n", item.description);
   printf("Harga       : Rp %.2f\n", item.price);
   printf("========================================\n");
 };
 
-void createItemMenu(Inventory *inventory) {
+int createItemMenu(Inventory *inventory) {
   if (inventory.amount >= MAX_ITEM) {
     printf("Kapasitas inventory full :(\n");
-    return;
+    return 0;
   }
 
   Item item;
   int idGenerated = generateId();
   if (!idGenerated) {
     printf("Gagal Menambahkan ID item baru :(\n");
-    return;
+    return 0;
   }
   item.id = idGenerated;
 
@@ -110,9 +107,10 @@ void createItemMenu(Inventory *inventory) {
 
   createItem(inventory, item);
   printf("Barang berhasil ditambahkan\n");
+  return 1;
 }
 
-void updateItemMenu(Inventory *inventory) {
+int updateItemMenu(Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
@@ -124,7 +122,7 @@ void updateItemMenu(Inventory *inventory) {
 
   if (indexTarget == -1) {
     printf("ID item %d tidak ditemukan", targetId);
-    return;
+    return 0;
   }
 
   Item item = inventory->items[indexTarget];
@@ -158,10 +156,11 @@ void updateItemMenu(Inventory *inventory) {
 
   updateItem(inventory, item, indexTarget);
   printf("Barang berhasil di Update\n");
+  return 1;
 };
 
-void deleteItemMenu(Inventory *inventory) {
-   int targetId = -1;
+int deleteItemMenu(Inventory *inventory) {
+  int targetId = -1;
 
   while (targetId < 0) {
     printf("Masukkan ID yang valid (Delete) :");
@@ -172,9 +171,10 @@ void deleteItemMenu(Inventory *inventory) {
 
   if (indexTarget == -1) {
     printf("ID item %d tidak ditemukan", targetId);
-    return;
+    return 0;
   }
 
   deleteItem(inventory, indexTarget);
 
+  return 1;
 }
