@@ -9,7 +9,36 @@ int selectMenu() {
   return selected
 }
 
-void displayById(const Inventory *inventory) {
+void displayAllItem(Inventory *inventory) {
+
+  printf("\n");
+  printf("================================================================\n");
+  printf("                    DAFTAR SELURUH BARANG\n");
+  printf("================================================================\n");
+
+  printf(" ID     KATEGORI       NAMA BARANG                  HARGA\n");
+  printf("----------------------------------------------------------------\n");
+
+  if (inventory->amount == 0) {
+    printf("                  Belum ada barang!\n");
+  }
+
+  const char *category[] = {"SEMEN", "CAT", "KERAMIK", "SANITASI",
+                            "ELEKTRONIK"};
+
+  for (int i = 0; i < inventory->amount; i++) {
+    Item item = inventory->items[i];
+
+    printf(" %-6d %-14s %-28s Rp %.2f\n", item.id, category[item.category],
+           item.name, item.price);
+  }
+
+  printf("================================================================\n");
+  printf(" Total Barang: %d\n", inventory->amount);
+  printf("================================================================\n");
+}
+
+void displayItemById(const Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
@@ -63,7 +92,7 @@ void createItemMenu(Inventory *inventory) {
   printf("========================================\n");
 
   int category = -1;
-  while (category == -1) {
+  while (category < 0) {
     printf("Masukkan kategori: ");
     scanf("%d", &category);
   }
@@ -87,7 +116,7 @@ void updateItemMenu(Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
-    printf("Masukkan ID yang valid :");
+    printf("Masukkan ID yang valid (Update) :");
     scanf("%d", &targetId);
   }
 
@@ -112,7 +141,7 @@ void updateItemMenu(Inventory *inventory) {
   printf("========================================\n");
 
   int category = -1;
-  while (category == -1) {
+  while (category < 0) {
     printf("Update kategori: ");
     scanf("%d", &category);
   }
@@ -130,3 +159,22 @@ void updateItemMenu(Inventory *inventory) {
   updateItem(inventory, item, indexTarget);
   printf("Barang berhasil di Update\n");
 };
+
+void deleteItemMenu(Inventory *inventory) {
+   int targetId = -1;
+
+  while (targetId < 0) {
+    printf("Masukkan ID yang valid (Delete) :");
+    scanf("%d", &targetId);
+  }
+
+  int indexTarget = findItemId(inventory, targetId);
+
+  if (indexTarget == -1) {
+    printf("ID item %d tidak ditemukan", targetId);
+    return;
+  }
+
+  deleteItem(inventory, indexTarget);
+
+}

@@ -1,7 +1,7 @@
 #ifndef INVENTORY_H
 
 #define INVENTORY_H
-#define MAX_ITEM 999
+#define MAX_ITEM 1000
 
 typedef enum { SEMEN, CAT, KERAMIK, SANITASI, ELEKTRONIK } Category;
 
@@ -19,9 +19,8 @@ typedef struct {
 } Inventory;
 
 void createItem(Inventory *inventory, Item item);
-void readItem(Inventory *inventory);
 void updateItem(Inventory *inventory, Item item, int target);
-void deleteItem(Inventory *inventory);
+void deleteItem(Inventory *inventory, int targetId);
 int generateId();
 int findItemId(const Inventory *inventory, int target);
 
