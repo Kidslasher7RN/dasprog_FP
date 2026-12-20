@@ -6,6 +6,7 @@
 typedef enum { SEMEN, CAT, KERAMIK, SANITASI, ELEKTRONIK } Category;
 
 typedef struct {
+  int id;
   Category category;
   char name[256];
   char description[512];
@@ -17,9 +18,11 @@ typedef struct {
   int amount;
 } Inventory;
 
-void createItem(Inventory *Inventory);
-void readItem(Inventory *Inventory);
-void updateItem(Inventory *Inventory);
-void deleteItem(Inventory *Inventory);
+void createItem(Inventory *inventory, Item item);
+void readItem(Inventory *inventory);
+void updateItem(Inventory *inventory, Item item, int target);
+void deleteItem(Inventory *inventory);
+int generateId();
+int findItemId(const Inventory *inventory, int target);
 
 #endif
