@@ -144,7 +144,7 @@ int updateItemMenu(Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
-    printf("Masukkan ID yang valid (Update) :");
+    printf("Masukkan ID yang valid (Update) : ");
     scanf("%d", &targetId);
   }
 
