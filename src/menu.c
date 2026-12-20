@@ -3,13 +3,27 @@
 
 #include "../include/inventory.h"
 
-int selectMenu() {
-  int selected;
-  scanf("%d", &selected);
-  return selected
-}
+char selectMenu() {
+  char selected;
 
-void displayAllItem(Inventory *inventory) {
+  printf("\n");
+  printf("========================================\n");
+  printf("             INVENTORY SYSTEM\n");
+  printf("========================================\n");
+  printf(" [T] Tambah Data\n");
+  printf(" [U] Ubah Data\n");
+  printf(" [H] Hapus Data\n");
+  printf(" [L] Tampilkan Data (All)\n");
+  printf(" [I] Tampilkan Data (Id)\n");
+  printf(" [K] Keluar\n");
+  printf("========================================\n");
+  printf(" Pilih menu: ");
+
+  scanf(" %c", &selected);
+
+  return selected;
+}
+void displayAllItem(const Inventory *inventory) {
 
   printf("\n");
   printf("================================================================\n");
@@ -43,7 +57,7 @@ void displayItemById(const Inventory *inventory) {
     scanf("%d", &targetId);
   }
 
-  int indexTarget = findItemId(&inventory, targetId);
+  int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
     printf("ID item %d tidak ditemukan", targetId);
@@ -64,7 +78,7 @@ void displayItemById(const Inventory *inventory) {
 };
 
 int createItemMenu(Inventory *inventory) {
-  if (inventory.amount >= MAX_ITEM) {
+  if (inventory->amount >= MAX_ITEM) {
     printf("Kapasitas inventory full :(\n");
     return 0;
   }

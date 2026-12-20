@@ -3,7 +3,7 @@
 
 #include "inventory.h"
 
-int selectMenu();
+char selectMenu();
 
 int createItemMenu(Inventory *inventory);
 int updateItemMenu(Inventory *inventory);

@@ -1,11 +1,12 @@
 #include "../include/inventory.h"
 #include <stdio.h>
 
-const char *categories[] = {"SEMEN", "CAT", "KERAMIK", "SANITASI", "ELEKTRONIK"};
+const char *const categories[] = {"SEMEN", "CAT", "KERAMIK", "SANITASI",
+                                  "ELEKTRONIK"};
 
 int generateId() {
 
-  FILE *file = fopen("../data/auto_increment.txt", "r");
+  FILE *file = fopen("./data/auto_increment.txt", "r");
   int id;
 
   if (file == NULL)
@@ -14,7 +15,7 @@ int generateId() {
   fscanf(file, "%d", &id);
   fclose(file);
 
-  file = fopen("../data/auto_increment.txt", "w");
+  file = fopen("./data/auto_increment.txt", "w");
 
   if (file == NULL)
     return 0;
@@ -33,7 +34,7 @@ int findItemId(const Inventory *inventory, int target) {
   while (left <= right) {
     mid = (left + right) / 2;
 
-    if (mid == target)
+    if (mid == target - 1)
       return mid;
 
     if (target > mid)
@@ -50,7 +51,7 @@ void createItem(Inventory *inventory, Item item) {
   inventory->amount++;
 }
 void updateItem(Inventory *inventory, Item item, int target) {
-  inventory->items[inventory->target] = item;
+  inventory->items[target] = item;
 };
 
 void deleteItem(Inventory *inventory, int indexTarget) {

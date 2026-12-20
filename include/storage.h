@@ -3,6 +3,8 @@
 
 #include "inventory.h"
 
-int saveData(Inventory *inventory);
+int loadData(Inventory *inventory);
+int saveData(const Inventory *inventory);
+
 
 #endif

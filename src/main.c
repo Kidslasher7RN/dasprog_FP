@@ -1,47 +1,53 @@
 #include "inventory.h"
 #include "menu.h"
 #include "storage.h"
+#include <stdio.h>
 
 int main(void) {
   Inventory inventory = {0};
 
-  if (!loadData(&inventory))
+  if (!loadData(&inventory)) {
+    printf("Gagal memuat data :(");
     return 1;
+  }
 
-  int choice;
+  char choice;
 
   do {
     choice = selectMenu();
 
     switch (choice) {
-    case 1:
+    case 'T':
       if (createItemMenu(&inventory))
         saveData(&inventory);
       break;
 
-    case 2:
+    case 'U':
       if (updateItemMenu(&inventory))
         saveData(&inventory);
       break;
 
-    case 3:
+    case 'H':
       if (deleteItemMenu(&inventory))
         saveData(&inventory);
       break;
 
-    case 4:
+    case 'I':
       displayItemById(&inventory);
       break;
 
-    case 5:
+    case 'L':
       displayAllItem(&inventory);
       break;
 
-    case 6:
+    case 'K':
       break;
+
+    default:
+      return 0;
     }
 
-  } while (choice != 6);
+  } while (choice != 'K');
 
   return 0;
 }
