@@ -6,6 +6,13 @@
 
 #include "../include/inventory.h"
 
+void clearInput() {
+  int cha;
+
+  while ((cha = getchar()) != '\n' && cha != EOF)
+    ;
+}
+
 char pauseMenu() {
   char selected;
 
@@ -79,7 +86,6 @@ char selectMenu() {
 }
 
 void displayAllItem(const Inventory *inventory) {
-
   printf("\n");
   printf("================================================================\n");
   printf("                    DAFTAR SELURUH BARANG\n");
@@ -92,11 +98,15 @@ void displayAllItem(const Inventory *inventory) {
     printf("                  Belum ada barang!\n");
   }
 
-  for (int i = 0; i < inventory->amount; i++) {
-    Item item = inventory->items[i];
+  for (int category = 0; category < 5; category++) {
+    for (int i = 0; i < inventory->amount; i++) {
+      Item item = inventory->items[i];
 
-    printf(" %-6d %-14s %-28s Rp %.2f\n", item.id, categories[item.category],
-           item.name, item.price);
+      if (item.category == category) {
+        printf(" %-6d %-14s %-28.28s Rp %.2f\n", item.id,
+               categories[item.category], item.name, item.price);
+      }
+    }
   }
 
   printf("================================================================\n");
@@ -104,8 +114,7 @@ void displayAllItem(const Inventory *inventory) {
   printf("================================================================\n");
 }
 
-void displayItemById(const Inventory *inventory) {
-  int targetId = -1;
+void displayItemById(const Inventory *inventory, int targetId) {
 
   while (targetId < 0) {
     printf("Masukkan ID yang valid : ");
@@ -187,6 +196,8 @@ int updateItemMenu(Inventory *inventory) {
     scanf("%d", &targetId);
   }
 
+  displayItemById(inventory, targetId);
+
   int indexTarget = findItemId(inventory, targetId);
 
   if (indexTarget == -1) {
@@ -196,32 +207,36 @@ int updateItemMenu(Inventory *inventory) {
 
   Item item = inventory->items[indexTarget];
 
-  printf("\n");
-  printf("========================================\n");
-  printf("           KATEGORI BARANG (Update)     \n");
-  printf("========================================\n");
   printf(" [0] SEMEN\n");
   printf(" [1] CAT\n");
   printf(" [2] KERAMIK\n");
   printf(" [3] SANITASI\n");
   printf(" [4] ELEKTRONIK\n");
-  printf("========================================\n");
+  printf("========================================");
 
   int category = -1;
   while (category < 0) {
-    printf("Update kategori : ");
+    printf("\nUpdate kategori : ");
     scanf("%d", &category);
   }
   item.category = category;
 
+  clearInput();
+
   printf("Update nama : ");
-  scanf(" %255[^\n]", item.name);
+  scanf("%255[^\n]", item.name);
+
+  clearInput();
 
   printf("Update deskripsi : ");
-  scanf(" %511[^\n]", item.description);
+  scanf("%511[^\n]", item.description);
+
+  clearInput();
 
   printf("Update harga : ");
   scanf("%lf", &item.price);
+
+  clearInput();
 
   updateItem(inventory, item, indexTarget);
   printf("BARANG (ID %d) BERHASIL DI UPDATE\n", targetId);

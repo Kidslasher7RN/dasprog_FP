@@ -33,7 +33,7 @@ int main(void) {
       break;
 
     case 'I':
-      displayItemById(&inventory);
+      displayItemById(&inventory, -1);
       break;
 
     case 'L':

@@ -8,7 +8,7 @@ char pauseMenu();
 int createItemMenu(Inventory *inventory);
 int updateItemMenu(Inventory *inventory);
 int deleteItemMenu(Inventory *inventory);
-void displayItemById(const Inventory *inventory);
+void displayItemById(const Inventory *inventory, int targetId);
 void displayAllItem(const Inventory *inventory);
 
 #endif
