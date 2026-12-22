@@ -199,8 +199,14 @@ int createItemMenu(Inventory *inventory) {
 
   } while (strchr(item.description, ',') != NULL);
 
-  printf("Masukkan harga : ");
-  scanf("%lf", &item.price);
+  double harga = -1.0;
+  while (harga < 0) {
+    printf("Masukkan harga : ");
+    scanf("%lf", &harga);
+    item.price = harga;
+  }
+
+  clearInput();
 
   createItem(inventory, item);
   printf("BARANG BERHASIL DITAMBAHKAN\n");
@@ -270,7 +276,7 @@ int deleteItemMenu(Inventory *inventory) {
   int targetId = -1;
 
   while (targetId < 0) {
-    printf("Masukkan ID yang valid (Delete) :");
+    printf("Masukkan ID yang valid (Delete) : ");
     scanf("%d", &targetId);
     clearInput();
   }
