@@ -1,6 +1,25 @@
-1,SEMEN,Semen Gresik,Semen 50 kg,65000.00
-2,CAT,Dulux Putih,Cat tembok 5 kg,180000.00
-3,KERAMIK,Roman 40x40,Keramik lantai,85000.00
-4,SANITASI,Kran Air,Kran stainless steel,45000.00
-5,ELEKTRONIK,Kabel NYA,Kabel 10 meter,50000.00
-6,ELEKTRONIK,Gerinda Elektrik,kencang kali ini gerinda wok,2250000.00
+1,SEMEN,Semen Gresik,Semen Portland 50 kg,65000
+2,CAT,Dulux Putih,Cat tembok interior 5 kg,180000
+3,KERAMIK,Roman 40x40,Keramik lantai warna putih,85000
+5,SANITASI,Kran Air Stainless,Kran air kamar mandi,45000
+6,ELEKTRONIK,Kabel NYA,Kabel listrik 10 meter,55000
+7,SEMEN,Semen Tiga Roda,Semen Portland 50 kg,67000
+8,CAT,Nippon Paint Biru,Cat tembok interior 5 kg,145000
+9,KERAMIK,Granito 60x60,Keramik granit warna abu abu,195000
+10,SANITASI,Wastafel Keramik,Wastafel kamar mandi putih,450000
+12,ELEKTRONIK,Lampu LED 12W,Lampu LED hemat energi,35000
+13,SEMEN,Semen Dynamix,Semen serbaguna 40 kg,58000
+14,CAT,Avian Kayu dan Besi,Cat warna hitam 1 kg,75000
+15,KERAMIK,Platinum 30x30,Keramik lantai kamar mandi,62000
+16,SANITASI,Shower Kamar Mandi,Shower dengan selang fleksibel,125000
+17,ELEKTRONIK,Saklar Tunggal,Saklar listrik satu tombol,22000
+19,SEMEN,Semen Putih,Semen putih untuk finishing 40 kg,125000
+20,CAT,Dulux Waterproof Premium Exterior White 25 Kg,Cat eksterior tahan air,1250000
+21,KERAMIK,Keramik Motif Kayu 60x15,Keramik lantai motif kayu,115000
+22,SANITASI,Kloset Duduk,Kloset keramik sistem dual flush,1850000
+23,ELEKTRONIK,Stop Kontak Ganda,Stop kontak dua lubang,38000
+24,SEMEN,Mortar Perekat Keramik,Semen instan perekat keramik 25 kg,78000
+25,CAT,Cat Pelapis Anti Bocor,Cat pelapis atap 4 kg,215000.50
+27,KERAMIK,Keramik Dinding Marble 30x60,Keramik dinding motif marmer,135000
+28,SANITASI,Pipa PVC 3 Inch,Pipa saluran air panjang 4 meter,92000
+30,ELEKTRONIK,Bor Listrik 500W,Mesin bor listrik untuk konstruksi,675000
