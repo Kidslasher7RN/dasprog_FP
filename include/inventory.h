@@ -25,7 +25,7 @@ typedef struct {
   int amount;
 } Inventory;
 
-extern const char *const categories[];
+extern const char *const categories[5];
 
 void createItem(Inventory *inventory, Item item);
 void updateItem(Inventory *inventory, Item item, int target);

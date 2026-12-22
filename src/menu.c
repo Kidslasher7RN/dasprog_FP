@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "../include/inventory.h"
 
@@ -17,7 +18,6 @@ int categoriesLen = sizeof(categories) / sizeof(categories[0]);
 
 char pauseMenu() {
   char selected;
-
   do {
     printf("[Q] Kembali ke Menu Utama\n");
     printf("[K] Keluar dari Aplikasi\n");
@@ -26,6 +26,7 @@ char pauseMenu() {
     if (scanf(" %c", &selected) != 1)
       return 'K';
 
+    clearInput();
     selected = toupper(selected);
   } while (selected != 'Q' && selected != 'K');
 
