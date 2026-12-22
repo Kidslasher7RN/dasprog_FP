@@ -13,6 +13,8 @@ void clearInput() {
     ;
 }
 
+int categoriesLen = sizeof(categories) / sizeof(categories[0]);
+
 char pauseMenu() {
   char selected;
 
@@ -119,6 +121,7 @@ void displayItemById(const Inventory *inventory, int targetId) {
   while (targetId < 0) {
     printf("Masukkan ID yang valid : ");
     scanf("%d", &targetId);
+    clearInput();
   }
 
   int indexTarget = findItemId(inventory, targetId);
@@ -167,18 +170,33 @@ int createItemMenu(Inventory *inventory) {
   printf("========================================\n");
 
   int category = -1;
-  while (category < 0) {
+  while (category < 0 || category >= categoriesLen) {
     printf("Masukkan kategori : ");
     scanf("%d", &category);
+    clearInput();
   }
 
   item.category = category;
 
-  printf("Masukkan nama : ");
-  scanf(" %255[^\n]", item.name);
+  do {
+    printf("Masukkan nama : ");
 
-  printf("Masukkan deskripsi : ");
-  scanf(" %511[^\n]", item.description);
+    scanf(" %255[^\n]", item.name);
+
+    if (strchr(item.name, ',') != NULL)
+      printf("NAMA TIDAK BOLEH MENGANDUNG KOMA!\n");
+
+  } while (strchr(item.name, ',') != NULL);
+
+  do {
+    printf("Masukkan deskripsi : ");
+
+    scanf(" %511[^\n]", item.description);
+
+    if (strchr(item.description, ',') != NULL)
+      printf("DESKRIPSI TIDAK BOLEH MENGANDUNG KOMA!\n");
+
+  } while (strchr(item.description, ',') != NULL);
 
   printf("Masukkan harga : ");
   scanf("%lf", &item.price);
@@ -194,6 +212,7 @@ int updateItemMenu(Inventory *inventory) {
   while (targetId < 0) {
     printf("Masukkan ID yang valid (Update) : ");
     scanf("%d", &targetId);
+    clearInput();
   }
 
   displayItemById(inventory, targetId);
@@ -215,13 +234,12 @@ int updateItemMenu(Inventory *inventory) {
   printf("========================================");
 
   int category = -1;
-  while (category < 0) {
+  while (category < 0 || category >= categoriesLen) {
     printf("\nUpdate kategori : ");
     scanf("%d", &category);
+    clearInput();
   }
   item.category = category;
-
-  clearInput();
 
   printf("Update nama : ");
   scanf("%255[^\n]", item.name);
@@ -233,8 +251,12 @@ int updateItemMenu(Inventory *inventory) {
 
   clearInput();
 
-  printf("Update harga : ");
-  scanf("%lf", &item.price);
+  double harga = -1.0;
+  while (harga < 0) {
+    printf("Update harga : ");
+    scanf("%lf", &harga);
+    item.price = harga;
+  }
 
   clearInput();
 
@@ -249,6 +271,7 @@ int deleteItemMenu(Inventory *inventory) {
   while (targetId < 0) {
     printf("Masukkan ID yang valid (Delete) :");
     scanf("%d", &targetId);
+    clearInput();
   }
 
   int indexTarget = findItemId(inventory, targetId);
