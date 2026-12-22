@@ -1,9 +1,12 @@
 #include "../include/menu.h"
+#include <conio.h>
+#include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "../include/inventory.h"
 
-char pauseMenu(void) {
+char pauseMenu() {
   char selected;
 
   do {
@@ -14,31 +17,67 @@ char pauseMenu(void) {
     if (scanf(" %c", &selected) != 1)
       return 'K';
 
+    selected = toupper(selected);
   } while (selected != 'Q' && selected != 'K');
 
   return selected;
 }
 
 char selectMenu() {
-  char selected;
+  int selected = 0;
+  int key;
 
-  printf("\n");
-  printf("========================================\n");
-  printf("             INVENTORY SYSTEM\n");
-  printf("========================================\n");
-  printf(" [T] Tambah Data\n");
-  printf(" [U] Ubah Data\n");
-  printf(" [H] Hapus Data\n");
-  printf(" [L] Tampilkan Data (All)\n");
-  printf(" [I] Tampilkan Data (Id)\n");
-  printf(" [K] Keluar\n");
-  printf("========================================\n");
-  printf("Pilih menu : ");
+  const char *menus[] = {"[T] Tambah Data",         "[U] Ubah Data",
+                         "[H] Hapus Data",          "[L] Tampilkan Data (All)",
+                         "[I] Tampilkan Data (Id)", "[K] Keluar"};
 
-  scanf(" %c", &selected);
+  const char shortcuts[] = {'T', 'U', 'H', 'L', 'I', 'K'};
 
-  return selected;
+  while (1) {
+    system("cls");
+
+    printf("\n");
+    printf("========================================\n");
+    printf("             INVENTORY SYSTEM\n");
+    printf("========================================\n");
+
+    for (int i = 0; i < 6; i++) {
+      if (i == selected)
+        printf("> %s\n", menus[i]);
+      else
+        printf("  %s\n", menus[i]);
+    }
+
+    printf("========================================\n");
+    printf("Pilih menu (gunakan panah atau ketik huruf) : \n");
+    fflush(stdout);
+
+    key = _getch();
+
+    if (key == 0 || key == 224) {
+      key = _getch();
+
+      if (key == 72)
+        selected = (selected + 5) % 6;
+
+      else if (key == 80)
+        selected = (selected + 1) % 6;
+
+      continue;
+    }
+
+    if (key == 13)
+      return shortcuts[selected];
+
+    key = toupper(key);
+
+    for (int i = 0; i < 6; i++) {
+      if (key == shortcuts[i])
+        return shortcuts[i];
+    }
+  }
 }
+
 void displayAllItem(const Inventory *inventory) {
 
   printf("\n");
