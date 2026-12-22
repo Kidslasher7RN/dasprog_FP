@@ -34,10 +34,10 @@ int findItemId(const Inventory *inventory, int target) {
   while (left <= right) {
     mid = (left + right) / 2;
 
-    if (mid == target - 1)
+    if (inventory->items[mid].id == target)
       return mid;
 
-    if (target > mid)
+    if (target > inventory->items[mid].id)
       left = mid + 1;
     else
       right = mid - 1;

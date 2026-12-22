@@ -204,9 +204,8 @@ int createItemMenu(Inventory *inventory) {
     printf("Masukkan harga : ");
     scanf("%lf", &harga);
     item.price = harga;
+    clearInput();
   }
-
-  clearInput();
 
   createItem(inventory, item);
   printf("BARANG BERHASIL DITAMBAHKAN\n");
@@ -263,9 +262,8 @@ int updateItemMenu(Inventory *inventory) {
     printf("Update harga : ");
     scanf("%lf", &harga);
     item.price = harga;
+    clearInput();
   }
-
-  clearInput();
 
   updateItem(inventory, item, indexTarget);
   printf("BARANG (ID %d) BERHASIL DI UPDATE\n", targetId);
